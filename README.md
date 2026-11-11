@@ -67,7 +67,7 @@ The header names and the separator can be changed with environment variables (se
 
 ## Behind IPAx
 
-In IPAx `proxy` mode, add a proxy that passes the user to the app. The claim that carries the roles depends on the IdP; in this example a Keycloak mapper puts the client roles in a multivalued `lms_roles` claim:
+In IPAx `proxy` mode, add a proxy that passes the user to the app. The claim that carries the roles depends on the IdP. In Sherpa-IAM (`edu` deployments) it is `metaUserRoles`, which midPoint fills with the user's business and application roles, `LMS_*` included:
 
 ```nginx
 server {
@@ -86,7 +86,9 @@ server {
 			ngx.req.set_header("IPAx-USERNAME", user.preferred_username)
 			ngx.req.set_header("IPAx-NAME", user.name)
 			ngx.req.set_header("IPAx-EMAIL", user.email)
-			ngx.req.set_header("IPAx-ROLES", table.concat(user.lms_roles or {}, "|"))
+			local roles = user.metaUserRoles or {}
+			if type(roles) == "string" then roles = { roles } end
+			ngx.req.set_header("IPAx-ROLES", table.concat(roles, "|"))
 		}
 		proxy_pass http://lms:5000/;
 		proxy_set_header Host $host;
