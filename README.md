@@ -136,5 +136,6 @@ After changing files in [app/](app/), run `docker compose restart lms`.
 - [app/main.py](app/main.py): reads the headers, decides 401 / 403 / dashboard, and holds the role → section map.
 - [app/data.py](app/data.py): static mock data (courses, deliverables, grading, admin KPIs).
 - [app/templates/](app/templates/): Bootstrap 5 server-rendered pages: `dashboard.html`, `denied.html`, `unauthenticated.html`, and `tech_details.html` (the collapsible panel).
+- [app/static/vendor/](app/static/vendor/): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 (CSS and fonts), served by Flask from `/static/`. They are part of the image, so the app works on workstations without internet access; do not reference a CDN from the templates.
 
 The image is built on `ghcr.io/identicum/python-flask` and pushed to `ghcr.io/identicum/sherpa-lms` (`latest` and a `YYYYMMDD` tag) by [.github/workflows/docker-build.yml](.github/workflows/docker-build.yml) on every push to `main` that changes `app/` or the `Dockerfile`.
